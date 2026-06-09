@@ -1,0 +1,65 @@
+<Window x:Class="PromptOptimizer.Windows.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="历史记录"
+        Height="720"
+        Width="1040"
+        MinHeight="560"
+        MinWidth="860"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="最近 200 条生成记录" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="刷新" Width="86" Margin="0,0,8,0" Click="RefreshButton_Click" />
+                <Button Content="复制结果" Width="100" Margin="0,0,8,0" Click="CopyResultButton_Click" />
+                <Button Content="清空" Width="86" Click="ClearButton_Click" />
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid x:Name="LogsDataGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionChanged="LogsDataGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="时间" Binding="{Binding CreatedAt.LocalDateTime}" Width="170" />
+                <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="90" />
+                <DataGridTextColumn Header="触发" Binding="{Binding Trigger}" Width="90" />
+                <DataGridTextColumn Header="Provider" Binding="{Binding Provider}" Width="140" />
+                <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="180" />
+                <DataGridTextColumn Header="预设" Binding="{Binding PresetName}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="原文" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="1" Text="渲染提示词" FontWeight="SemiBold" Margin="8,0,0,0" />
+            <TextBlock Grid.Column="2" Text="结果 / 错误" FontWeight="SemiBold" Margin="8,0,0,0" />
+
+            <TextBox x:Name="SelectedTextBox" Grid.Row="1" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" IsReadOnly="True" />
+            <TextBox x:Name="PromptTextBox" Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" IsReadOnly="True" />
+            <TextBox x:Name="ResultTextBox" Grid.Row="1" Grid.Column="2" Margin="8,0,0,0" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" IsReadOnly="True" />
+        </Grid>
+
+        <TextBlock x:Name="StatusTextBlock" Grid.Row="3" Margin="0,10,0,0" Foreground="#555" />
+    </Grid>
+</Window>
